@@ -1,0 +1,340 @@
+/* Mumbai Timesheet Styles - Ported from mumbai/timesheet.php */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+  font-size: 12px;
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.container {
+  max-width: 100%;
+  width: 100%;
+  margin: 0 auto;
+  background: white;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Fixed header sections */
+.header-section {
+  flex-shrink: 0;
+}
+
+/* Header Section - Professional single color */
+.header {
+  background: #4a6da7;
+  color: #fff;
+  padding: 15px 20px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: relative;
+  border-bottom: 2px solid #3c5a8c;
+}
+
+.report-header {
+  background: #34495e;
+  color: #fff;
+  padding: 12px 20px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  border-bottom: 2px solid #2c3e50;
+}
+
+/* Project Info Section */
+.project-info-section {
+  background: #f8f9fa;
+  border: 1px solid #333;
+}
+
+.info-row {
+  display: grid;
+  grid-template-columns: 140px 160px 160px 160px 220px 220px;
+  border-bottom: 1px solid #333;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  background: #34495e;
+  color: white;
+  border-right: 1px solid #333;
+  padding: 6px 8px;
+  font-size: 11px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.info-label.company-header {
+  background: #4a6da7;
+  color: white;
+  text-align: center;
+  font-weight: bold;
+  padding: 8px;
+}
+
+.info-value {
+  background: white;
+  color: black;
+  border-right: 1px solid #333;
+  padding: 6px 8px;
+  font-size: 11px;
+}
+
+.info-label:last-child,
+.info-value:last-child {
+  border-right: none;
+}
+
+.month-selector {
+  width: 100%;
+  border: 1px solid #ccc;
+  padding: 4px;
+  font-size: 11px;
+}
+
+/* Scrollable Table Container */
+.table-container {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: auto;
+  border-top: 2px solid #333;
+}
+
+/* Timesheet Table */
+.timesheet-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  background: white;
+}
+
+.timesheet-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #2f4f4f;
+}
+
+.timesheet-table thead th {
+  background: #2f4f4f;
+  color: white;
+  padding: 8px 4px;
+  border: 1px solid #333;
+  font-size: 10px;
+  font-weight: bold;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.timesheet-table tbody td {
+  padding: 2px;
+  border: 1px solid #ddd;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 10px;
+}
+
+.timesheet-table tbody tr {
+  background: white;
+}
+
+/* Sunday highlighting */
+.timesheet-table tbody tr.sunday {
+  background: #fff3cd !important;
+}
+
+/* Leave row styling */
+.timesheet-table tbody tr.leave-row {
+  background: #f8d7da !important;
+}
+
+/* Holiday row styling */
+.timesheet-table tbody tr.holiday-row {
+  background: #d1ecf1 !important;
+}
+
+/* Frozen row styling */
+.timesheet-table tbody tr.frozen-row {
+  background: #e9ecef !important;
+}
+
+/* Editable inputs */
+.editable-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: center;
+  font-size: 10px;
+  padding: 4px 2px;
+  font-family: Arial, sans-serif;
+}
+
+.editable-input:focus {
+  outline: 2px solid #4a6da7;
+  outline-offset: -2px;
+}
+
+.editable-textarea {
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: center;
+  font-size: 10px;
+  padding: 4px 2px;
+  font-family: Arial, sans-serif;
+  resize: none;
+  min-height: 32px;
+  overflow: hidden;
+}
+
+.editable-textarea:focus {
+  outline: 2px solid #4a6da7;
+  outline-offset: -2px;
+}
+
+/* Time input wrapper */
+.time-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.time-input {
+  padding-right: 20px !important;
+}
+
+.clock-icon {
+  position: absolute;
+  right: 4px;
+  font-size: 12px;
+  pointer-events: none;
+}
+
+/* Leave/Holiday select */
+.leave-holiday-select {
+  width: 100%;
+  border: 1px solid #ddd;
+  background: white;
+  font-size: 10px;
+  padding: 4px 2px;
+  text-align: center;
+}
+
+.leave-holiday-select:focus {
+  outline: 2px solid #4a6da7;
+  outline-offset: -2px;
+}
+
+/* Table footer */
+.timesheet-table tfoot td {
+  background: #f8f9fa;
+  padding: 8px;
+  border: 1px solid #333;
+  font-weight: bold;
+  font-size: 11px;
+}
+
+/* Footer Actions */
+.footer-actions {
+  flex-shrink: 0;
+  padding: 15px 20px;
+  background: #f8f9fa;
+  border-top: 2px solid #dee2e6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn-submit {
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+}
+
+.btn-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+}
+
+.btn-logout {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-logout:hover {
+  background: #c82333;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1400px) {
+  .info-row {
+    grid-template-columns: 120px 140px 140px 140px 180px 180px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .timesheet-table {
+    font-size: 10px;
+  }
+  
+  .timesheet-table thead th {
+    font-size: 9px;
+    padding: 6px 2px;
+  }
+  
+  .timesheet-table tbody td {
+    font-size: 9px;
+  }
+}
+
+/* Scrollbar styling */
+.table-container::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+.table-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 6px;
+}
+
+.table-container::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}

@@ -1,0 +1,424 @@
+import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
+import { adminLogin } from '../../services/authService';
+
+const AdminLogin = () => {
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
+  const { loginAdmin, isAdmin } = useAuth();
+
+  useEffect(() => {
+    if (isAdmin) {
+      navigate('/admin/panel');
+    }
+  }, [isAdmin, navigate]);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError('');
+    setLoading(true);
+
+    try {
+      const response = await adminLogin(username, password);
+      
+      if (response.data.success) {
+        loginAdmin({ username });
+        navigate('/admin/panel');
+      } else {
+        setError(response.data.error || 'Invalid username or password');
+      }
+    } catch (err) {
+      console.error('Login error:', err);
+      if (err.response?.data?.error) {
+        setError(err.response.data.error);  
+      } else {
+        setError('Login failed. Please try again.');
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const togglePassword = () => {
+    setShowPassword(!showPassword);
+  };
+
+  return (
+    <>
+      <style>{`
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+        }
+        
+        body { 
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e8ba3 100%); 
+          min-height: 100vh;
+          display: flex;
+          flex-direction: column;
+        }
+        
+        .main-wrapper {
+          flex: 1;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 40px 20px;
+        }
+        
+        .login-card {
+          background: #fff; 
+          width: 450px; 
+          max-width: 90%; 
+          border-radius: 15px; 
+          box-shadow: 0 15px 40px rgba(0,0,0,.25);
+          padding: 45px 40px;
+          animation: fadeInUp 0.6s ease-out;
+        }
+        
+        .login-card h1 { 
+          text-align: center; 
+          margin-bottom: 35px; 
+          font-size: 32px; 
+          color: #1e3c72;
+          font-weight: 700;
+          letter-spacing: 1px;
+        }
+        
+        .form-group { 
+          margin-bottom: 25px; 
+          position: relative;
+        }
+        
+        label { 
+          display: block; 
+          margin-bottom: 10px; 
+          font-weight: 600; 
+          color: #333; 
+          font-size: 15px;
+        }
+        
+        input[type=text], input[type=password] {
+          width: 100%; 
+          padding: 14px 45px 14px 14px; 
+          border: 2px solid #e0e0e0; 
+          border-radius: 8px; 
+          font-size: 15px;
+          transition: all 0.3s ease;
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        input[type=text]:focus, input[type=password]:focus {
+          outline: none;
+          border-color: #2a5298;
+          box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.1);
+        }
+        
+        .password-wrapper {
+          position: relative;
+        }
+        
+        .toggle-password {
+          position: absolute;
+          right: 14px;
+          top: 50%;
+          transform: translateY(-50%);
+          background: none;
+          border: none;
+          cursor: pointer;
+          padding: 5px;
+          color: #666;
+          font-size: 20px;
+          line-height: 1;
+          transition: color 0.3s ease;
+        }
+        
+        .toggle-password:hover {
+          color: #2a5298;
+        }
+        
+        .login-btn {
+          width: 100%; 
+          background: #1e3c72; 
+          color: #fff; 
+          border: none; 
+          padding: 16px; 
+          border-radius: 8px; 
+          font-size: 17px; 
+          font-weight: 700; 
+          cursor: pointer;
+          transition: all 0.3s ease;
+          text-transform: uppercase;
+          letter-spacing: 1px;
+          margin-top: 10px;
+        }
+        
+        .login-btn:hover { 
+          background: #2a5298; 
+          transform: translateY(-2px);
+          box-shadow: 0 6px 20px rgba(30, 60, 114, 0.3);
+        }
+        
+        .login-btn:active {
+          transform: translateY(0);
+        }
+        
+        .login-btn:disabled {
+          background: #6c757d;
+          cursor: not-allowed;
+          opacity: 0.6;
+        }
+        
+        .error { 
+          color: #d32f2f; 
+          margin-bottom: 20px; 
+          font-weight: 600; 
+          text-align: center; 
+          padding: 12px;
+          background: #ffebee;
+          border-radius: 8px;
+          border-left: 4px solid #d32f2f;
+        }
+        
+        .footer-links { 
+          text-align: center; 
+          margin-top: 20px; 
+        }
+        
+        .footer-links a { 
+          color: #666; 
+          text-decoration: none;
+          font-size: 15px;
+          transition: color 0.3s ease;
+          font-weight: 500;
+          cursor: pointer;
+        }
+        
+        .footer-links a:hover { 
+          color: #1e3c72; 
+        }
+        
+        footer {
+          background-color: #ffffff;
+          padding: 35px 40px;
+          border-top: 4px solid #1e3c72;
+          box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .footer-content {
+          max-width: 1400px;
+          margin: 0 auto;
+          display: grid;
+          grid-template-columns: 2fr 1fr 1fr;
+          align-items: center;
+          gap: 60px;
+        }
+
+        .company-info {
+          display: flex;
+          align-items: center;
+          gap: 25px;
+        }
+
+        .company-logo { 
+          flex-shrink: 0; 
+          display: flex; 
+          align-items: center; 
+        }
+
+        .company-logo img {
+          height: 85px;
+          width: auto;
+          object-fit: contain;
+        }
+
+        .company-details h2 {
+          font-size: 19px;
+          font-weight: 700;
+          color: #1e3c72;
+          margin-bottom: 12px;
+          letter-spacing: 0.5px;
+          line-height: 1.4;
+        }
+
+        .company-details p {
+          font-size: 14px;
+          color: #555;
+          margin-bottom: 8px;
+          line-height: 1.6;
+        }
+
+        .project-title {
+          text-align: center;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .project-title h1 {
+          font-size: 42px;
+          font-weight: 900;
+          color: #1e3c72;
+          letter-spacing: 4px;
+          text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        .certifications {
+          display: flex;
+          justify-content: flex-end;
+          align-items: center;
+        }
+
+        .cert-logos {
+          display: flex;
+          gap: 20px;
+          align-items: center;
+        }
+
+        .cert-logos img { 
+          height: 65px;
+          width: auto;
+          object-fit: contain;
+          filter: none; 
+          opacity: 0.95;
+          border-radius: 8px;
+          transition: transform 0.3s ease;
+        }
+
+        .cert-logos img:hover {
+          transform: scale(1.1);
+          opacity: 1;
+        }
+        
+        @keyframes fadeInUp {
+          from {
+            opacity: 0;
+            transform: translateY(30px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        
+        @media (max-width: 768px) {
+          .login-card {
+            padding: 35px 30px;
+          }
+          
+          .login-card h1 {
+            font-size: 26px;
+          }
+          
+          .footer-content {
+            grid-template-columns: 1fr;
+            text-align: center;
+            gap: 30px;
+          }
+          
+          .company-info {
+            flex-direction: column;
+            text-align: center;
+            gap: 15px;
+          }
+          
+          .certifications {
+            justify-content: center;
+          }
+          
+          .project-title h1 {
+            font-size: 32px;
+            letter-spacing: 3px;
+          }
+        }
+      `}</style>
+
+      <div className="main-wrapper">
+        <form className="login-card" onSubmit={handleSubmit}>
+          <h1>Admin Login</h1>
+          
+          {error && <div className="error">{error}</div>}
+          
+          <div className="form-group">
+            <label htmlFor="username">Username</label>
+            <input 
+              type="text" 
+              id="username" 
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              placeholder="Enter username" 
+              required 
+              autoComplete="username"
+            />
+          </div>
+          
+          <div className="form-group">
+            <label htmlFor="password">Password</label>
+            <div className="password-wrapper">
+              <input 
+                type={showPassword ? "text" : "password"}
+                id="password" 
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Enter password" 
+                required 
+                autoComplete="current-password"
+              />
+              <button 
+                type="button" 
+                className="toggle-password" 
+                onClick={togglePassword}
+                aria-label="Toggle password visibility"
+              >
+                <span>{showPassword ? '🙈' : '👁️'}</span>
+              </button>
+            </div>
+          </div>
+          
+          <button type="submit" className="login-btn" disabled={loading}>
+            {loading ? 'Logging in...' : 'Login'}
+          </button>
+          
+          <div className="footer-links">
+            <a onClick={() => navigate('/')}>← Back to Home</a>
+          </div>
+        </form>
+      </div>
+      
+      <footer>
+        <div className="footer-content">
+          <div className="company-info">
+            <div className="company-logo">
+              <img src="/images/image/logo.png" alt="SKETCHCOM Logo" />
+            </div>
+            <div className="company-details">
+              <h2>SKETCHCOM Engineering & Design Pvt. Ltd.</h2>
+              <p>Faridabad – Mumbai – Bangalore – Dubai (UAE)</p>
+              <p>www.sketchconsultant.in | info@sketchconsultant.co.in</p>
+              <p>Mobile / WhatsApp: +91-9711079859</p>
+            </div>
+          </div>
+          <div className="project-title">
+            <h1>LOGIN</h1>
+          </div>
+          <div className="certifications">
+            <div className="cert-logos">
+              <img src="/images/image/msme.png" alt="MSME" />
+              <img src="/images/image/iso27001.jfif" alt="ISO 27001" />
+              <img src="/images/image/cmmi.jfif" alt="CMMI" />
+            </div>
+          </div>
+        </div>
+      </footer>
+    </>
+  );
+};
+
+export default AdminLogin;

@@ -1,0 +1,365 @@
+/* Timesheet Page Specific Styles */
+
+.timesheet-header {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    padding: 20px 0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.timesheet-header .header-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo-section h1 {
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.header-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.save-btn {
+    background-color: #27ae60;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.save-btn:hover {
+    background-color: #229954;
+    transform: translateY(-2px);
+}
+
+/* Main Content */
+.timesheet-main {
+    background-color: #f8f9fa;
+    min-height: calc(100vh - 200px);
+    padding: 30px 0;
+}
+
+.timesheet-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Employee Info Section */
+.employee-info {
+    margin-bottom: 30px;
+}
+
+.info-card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.info-card h3 {
+    color: #2c3e50;
+    font-size: 20px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.info-item label {
+    font-weight: 600;
+    color: #333;
+    font-size: 14px;
+}
+
+.info-item input,
+.info-item select {
+    padding: 12px;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: border-color 0.3s ease;
+}
+
+.info-item input:focus,
+.info-item select:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+/* Timesheet Section */
+.timesheet-section {
+    margin-bottom: 30px;
+}
+
+.timesheet-card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    overflow-x: auto;
+}
+
+.timesheet-card h3 {
+    color: #2c3e50;
+    font-size: 20px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.table-container {
+    overflow-x: auto;
+    margin: -30px;
+    padding: 30px;
+}
+
+.timesheet-table {
+    width: 100%;
+    min-width: 1200px;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.timesheet-table th {
+    background-color: #f8f9fa;
+    color: #2c3e50;
+    font-weight: 600;
+    padding: 15px 10px;
+    text-align: left;
+    border-bottom: 2px solid #e9ecef;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.timesheet-table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #e9ecef;
+    vertical-align: middle;
+}
+
+.day-cell {
+    font-weight: 600;
+    color: #2c3e50;
+    background-color: #f8f9fa;
+    min-width: 80px;
+}
+
+.timesheet-table input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 13px;
+    transition: border-color 0.3s ease;
+}
+
+.timesheet-table input:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.1);
+}
+
+.date-input {
+    min-width: 120px;
+}
+
+.time-input {
+    min-width: 100px;
+}
+
+.break-input {
+    min-width: 80px;
+    text-align: center;
+}
+
+.project-input {
+    min-width: 150px;
+}
+
+.comments-input {
+    min-width: 120px;
+}
+
+.total-hours {
+    font-weight: 600;
+    color: #27ae60;
+    text-align: center;
+    background-color: #f9f9f9;
+    min-width: 80px;
+}
+
+.total-row {
+    background-color: #f8f9fa;
+    font-weight: 600;
+}
+
+.total-row td {
+    border-top: 2px solid #ddd;
+    border-bottom: 2px solid #ddd;
+    padding: 15px 10px;
+}
+
+#weeklyTotal {
+    color: #27ae60;
+    font-size: 16px;
+}
+
+/* Action Buttons */
+.actions-section {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.btn {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 150px;
+}
+
+.btn-primary {
+    background-color: #3498db;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+}
+
+.btn-secondary {
+    background-color: #95a5a6;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: #7f8c8d;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(149, 165, 166, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .timesheet-header .header-container {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+    
+    .logo-section {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .info-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .timesheet-card {
+        padding: 20px;
+        margin: 0 -10px;
+    }
+    
+    .table-container {
+        margin: -20px;
+        padding: 20px;
+    }
+    
+    .timesheet-table {
+        font-size: 12px;
+    }
+    
+    .timesheet-table th,
+    .timesheet-table td {
+        padding: 8px 5px;
+    }
+    
+    .actions-section {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btn {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+/* Loading and Animation Styles */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.employee-info {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.timesheet-section {
+    animation: fadeInUp 0.6s ease-out 0.2s both;
+}
+
+.actions-section {
+    animation: fadeInUp 0.6s ease-out 0.4s both;
+}
+
+/* Validation Styles */
+.invalid {
+    border-color: #e74c3c !important;
+    box-shadow: 0 0 0 2px rgba(231, 76, 60, 0.1) !important;
+}
+
+.valid {
+    border-color: #27ae60 !important;
+    box-shadow: 0 0 0 2px rgba(39, 174, 96, 0.1) !important;
+}
+
+/* Highlight overtime hours */
+.overtime {
+    background-color: #fff3cd !important;
+    color: #856404 !important;
+}

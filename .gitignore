@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Environment Variables
+.env
+.env.local
+.env.production
+
+# Build Output
+frontend/dist/
+frontend/build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+error.log
+
+# Sensitive Config Files
+backend/api/config.php
+
+# Temporary Files
+*.tmp
+*.temp
+
+# Database
+*.sql.gz
+*.sql.backup
+
+# Cache
+.cache/

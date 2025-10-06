@@ -1,0 +1,403 @@
+/* AdminPanel React Component Styles */
+
+.admin-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #2c5f8d 0%, #4a7fbe 100%);
+  min-height: 100vh;
+}
+
+.admin-container {
+  max-width: 1200px; /* centered like 2nd image */
+  margin: 0 auto;    /* center horizontally */
+  padding: 30px;
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap; /* allow the bulk section to move to next line */
+  flex: 1;
+  /* allow page to scroll; no fixed height */
+}
+
+.admin-container .card {
+  background: #ffffff;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  /* no internal scrollbars; page should scroll */
+  /* two equal columns on desktop */
+  flex: 0 1 calc(50% - 15px); /* 15px = half the 30px gap */
+  min-width: 0; /* prevent overflow pushing to new line */
+}
+
+.card:hover {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.card h2 {
+  color: #2c5f8d;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #2c5f8d;
+  text-align: left;
+  flex-shrink: 0;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #333;
+  font-size: 13px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  background: #fff;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #2c5f8d;
+  box-shadow: 0 0 0 2px rgba(44, 95, 141, 0.1);
+}
+
+.btn {
+  width: 100%;
+  padding: 12px;
+  background: #28a745;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 10px;
+}
+
+.btn:hover:not(:disabled) {
+  background: #218838;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+}
+
+.btn:disabled {
+  background: #6c757d;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.header {
+  background: linear-gradient(135deg, #2c5f8d 0%, #4a7fbe 100%);
+  color: white;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.header-links {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.header-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+  transition: all 0.2s;
+  padding: 8px 16px;
+  border-radius: 5px;
+}
+
+.header-links a:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.alert {
+  display: none;
+  padding: 12px 15px;
+  border-radius: 5px;
+  margin-bottom: 15px;
+  font-weight: 500;
+  white-space: pre-line;
+  font-size: 14px;
+}
+
+.alert.success {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+  border-left: 4px solid #28a745;
+}
+
+.alert.error {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+  border-left: 4px solid #dc3545;
+}
+
+.bulk-download-section {
+  /* full width row beneath the two columns */
+  flex: 1 1 100%;
+  max-height: none;
+}
+
+@media (max-width: 1024px) {
+  .admin-container {
+    flex-direction: column;
+    height: auto;
+    overflow: visible;
+  }
+  
+  .admin-container .card {
+    height: auto;
+    width: 100%;
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 20px;
+    gap: 20px;
+  }
+  
+  .card {
+    padding: 20px;
+  }
+  
+  .card h2 {
+    font-size: 20px;
+  }
+  
+  .header {
+    padding: 15px 20px;
+  }
+  
+  .header h1 {
+    font-size: 20px;
+  }
+  
+  .header-links {
+    gap: 15px;
+  }
+}
+
+/* Employee Selection Dropdown */
+#employeeDropdown {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 14px;
+  background: white;
+  cursor: pointer;
+}
+
+#employeeDropdown:focus {
+  outline: none;
+  border-color: #2c5f8d;
+  box-shadow: 0 0 0 2px rgba(44, 95, 141, 0.1);
+}
+
+/* Employee Details Display */
+#employeeDetails {
+  margin-top: 20px;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border-left: 4px solid #2c5f8d;
+}
+
+#employeeDetails h3 {
+  margin: 0 0 15px 0;
+  color: #2c5f8d;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+#employeeInfo {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #333;
+}
+
+#employeeInfo p {
+  margin: 5px 0;
+}
+
+#employeeInfo strong {
+  color: #2c5f8d;
+  font-weight: 600;
+}
+
+/* Action Buttons in Employee Details */
+#employeeDetails button {
+  background: #2c5f8d;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  margin-right: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+#employeeDetails button:hover {
+  background: #234a6d;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(44, 95, 141, 0.3);
+}
+
+#employeeDetails button:last-child {
+  background: #dc3545;
+}
+
+#employeeDetails button:last-child:hover {
+  background: #c82333;
+  box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+}
+
+.month-selector {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+.month-selector:focus {
+  outline: none;
+  border-color: #2c5f8d;
+  box-shadow: 0 0 0 2px rgba(44, 95, 141, 0.1);
+}
+
+.employee-checkbox-list {
+  max-height: 200px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 10px;
+  background: #f8f9fa;
+  margin: 15px 0;
+}
+
+.employee-checkbox-item {
+  padding: 8px;
+  margin-bottom: 5px;
+  background: white;
+  border-radius: 4px;
+  border: 1px solid #e9ecef;
+  transition: all 0.2s;
+}
+
+.employee-checkbox-item:hover {
+  background: #e7f5ff;
+  border-color: #2c5f8d;
+}
+
+.employee-checkbox-item label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  margin: 0;
+  font-weight: normal;
+  width: 100%;
+}
+
+.employee-checkbox {
+  width: 20px;
+  height: 20px;
+  margin-left: 10px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.btn-select-all {
+  padding: 8px 16px;
+  background: #2c5f8d;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  transition: all 0.2s;
+}
+
+.btn-select-all:hover {
+  background: #234a6d;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(44, 95, 141, 0.3);
+}
+
+.btn-download {
+  padding: 10px 24px;
+  background: #28a745;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.btn-download:hover:not(:disabled) {
+  background: #218838;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+}
+
+.btn-download:disabled {
+  background: #6c757d;
+  cursor: not-allowed;
+  box-shadow: none;
+  opacity: 0.6;
+}
+
+.bulk-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+  gap: 10px;
+}
+
+/* These styles are already defined above */
